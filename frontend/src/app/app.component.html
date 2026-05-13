@@ -1,0 +1,117 @@
+<main>
+  <section class="hero" id="accueil">
+    <nav class="topbar" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="Lumiere Noire Studio">LNS</a>
+      <div class="nav-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#brief">Brief</a>
+      </div>
+    </nav>
+
+    <div class="hero-copy">
+      <p class="eyebrow">Studio photo pour maisons de luxe</p>
+      <h1>Lumiere Noire Studio</h1>
+      <p class="lead">
+        Direction artistique, photographie mode et packshot premium pour les marques qui veulent une image precise,
+        elegante et memorisable.
+      </p>
+      <a class="primary-link" href="#brief">Demander un brief</a>
+    </div>
+
+    <div class="hero-panel" aria-label="Indicateurs du studio">
+      <div *ngFor="let stat of stats">
+        <strong>{{ stat.value }}</strong>
+        <span>{{ stat.label }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <p>
+      Une approche inspiree des codes du luxe: silence visuel, contraste, matieres fortes, gestes precis.
+      Le studio construit des images pretes pour campagne, e-commerce premium, presse et reseaux sociaux.
+    </p>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="section-heading">
+      <p class="eyebrow">Portfolio</p>
+      <h2>Series selectionnees</h2>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card" *ngFor="let project of projects$ | async">
+        <img [src]="project.image" [alt]="project.title" loading="lazy">
+        <div class="project-content">
+          <span>{{ project.category }}</span>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-heading">
+      <p class="eyebrow">Atelier</p>
+      <h2>Production de l'image a la livraison</h2>
+    </div>
+
+    <div class="service-layout">
+      <ul class="service-list">
+        <li *ngFor="let service of services$ | async">{{ service }}</li>
+      </ul>
+      <div class="process">
+        <div *ngFor="let step of steps; let index = index">
+          <span>{{ index + 1 | number:'2.0' }}</span>
+          <strong>{{ step }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <p>
+      "Une belle image luxe ne crie jamais. Elle impose sa presence par la justesse du cadre, du detail et de la lumiere."
+    </p>
+  </section>
+
+  <section class="brief" id="brief">
+    <div class="section-heading">
+      <p class="eyebrow">Contact</p>
+      <h2>Preparer un shooting</h2>
+    </div>
+
+    <form [formGroup]="contactForm" (ngSubmit)="submitBrief()" novalidate>
+      <label>
+        Nom
+        <input formControlName="name" placeholder="Votre nom">
+      </label>
+      <label>
+        Marque
+        <input formControlName="brand" placeholder="Maison ou marque">
+      </label>
+      <label>
+        Email
+        <input formControlName="email" type="email" placeholder="contact@marque.com">
+      </label>
+      <label>
+        Type de projet
+        <select formControlName="projectType">
+          <option>Campagne photo</option>
+          <option>Packshot luxe</option>
+          <option>Lookbook</option>
+          <option>Contenu social premium</option>
+        </select>
+      </label>
+      <label class="wide">
+        Message
+        <textarea formControlName="message" rows="5" placeholder="Ambiance, delais, nombre de produits, livrables attendus..."></textarea>
+      </label>
+
+      <button type="submit">{{ isSending ? 'Envoi...' : 'Envoyer le brief' }}</button>
+      <p class="status" *ngIf="statusMessage">{{ statusMessage }}</p>
+    </form>
+  </section>
+</main>

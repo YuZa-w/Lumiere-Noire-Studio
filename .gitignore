@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+out/
+.angular/
+
+# Environment and local config
+.env
+.env.*
+
+# Editor and system files
+.DS_Store
+.idea/
+.vscode/
+
+# Codex/local agent metadata
+.agents/
